@@ -164,6 +164,14 @@ header h2 {
   transform: rotate(180deg);
 }
 
+.card-keywords {
+  color: #8a5a64;
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
 .position-badge {
   position: absolute;
   top: 10px;
