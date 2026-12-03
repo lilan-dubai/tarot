@@ -81,6 +81,7 @@ function drawCard() {
       <div class="card-info">
         <h2>${card.name}</h2>
         <p class="card-en">${card.name_en}</p>
+        <p class="card-keywords">${card.keywords[isReversed ? 'reversed' : 'upright']}</p>
         <div class="interpretation">
           <h3>${themeLabel}</h3>
           <p>${card.interpretations[themeKey][isReversed ? 'reversed' : 'upright']}</p>
