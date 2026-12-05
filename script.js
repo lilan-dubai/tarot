@@ -1,6 +1,5 @@
 let cardsData = null;
 let selectedTheme = null;
-let isYesNoMode = false;
 
 const themeButtonsContainer = document.getElementById('themeButtons');
 const drawButton = document.getElementById('drawButton');
@@ -9,6 +8,15 @@ const resetTitle = document.getElementById('resetTitle');
 const themeSection = document.getElementById('themeSection');
 const drawSection = document.querySelector('.draw-section');
 const cardBackContainer = document.getElementById('cardBackContainer');
+
+const abGuide = document.createElement('p');
+abGuide.id = 'abGuide';
+abGuide.className = 'ab-guide';
+abGuide.textContent = '心の中でAとBを決めてからカードを引いてください（正位置ならA、逆位置ならBを示します）';
+abGuide.style.display = 'none';
+if (themeSection) {
+  themeSection.appendChild(abGuide);
+}
 
 async function loadData() {
   try {
@@ -36,26 +44,39 @@ function createThemeButtons() {
   yesnoBtn.dataset.theme = 'yesno';
   yesnoBtn.addEventListener('click', () => selectTheme('yesno', yesnoBtn));
   themeButtonsContainer.appendChild(yesnoBtn);
+
+  const abBtn = document.createElement('button');
+  abBtn.className = 'theme-btn';
+  abBtn.textContent = 'A or B';
+  abBtn.dataset.theme = 'ab';
+  abBtn.addEventListener('click', () => selectTheme('ab', abBtn));
+  themeButtonsContainer.appendChild(abBtn);
 }
 
 function selectTheme(themeKey, button) {
   selectedTheme = themeKey;
-  isYesNoMode = (themeKey === 'yesno');
   document.querySelectorAll('#themeButtons .theme-btn').forEach(b => b.classList.remove('active'));
   button.classList.add('active');
   drawButton.disabled = false;
+  abGuide.style.display = (themeKey === 'ab') ? 'block' : 'none';
 }
 
 function resetToInitial() {
   selectedTheme = null;
-  isYesNoMode = false;
   document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
   drawButton.disabled = true;
+  abGuide.style.display = 'none';
   resultSection.style.display = 'none';
   resultSection.innerHTML = '';
   themeSection.style.display = 'block';
   drawSection.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getThemeLabel(themeKey) {
+  if (themeKey === 'yesno') return 'Yes / No';
+  if (themeKey === 'ab') return 'A or B';
+  return cardsData.themes[themeKey];
 }
 
 function drawCard() {
@@ -70,8 +91,7 @@ function drawCard() {
     const randomIndex = Math.floor(Math.random() * cardsData.cards.length);
     const card = cardsData.cards[randomIndex];
     const isReversed = Math.random() < 0.5;
-    const themeKey = isYesNoMode ? 'yesno' : selectedTheme;
-    const themeLabel = isYesNoMode ? 'Yes / No' : cardsData.themes[selectedTheme];
+    const themeLabel = getThemeLabel(selectedTheme);
 
     resultSection.innerHTML = `
       <div class="card-container">
@@ -84,7 +104,7 @@ function drawCard() {
         <p class="card-keywords">${card.keywords[isReversed ? 'reversed' : 'upright']}</p>
         <div class="interpretation">
           <h3>${themeLabel}</h3>
-          <p>${card.interpretations[themeKey][isReversed ? 'reversed' : 'upright']}</p>
+          <p>${card.interpretations[selectedTheme][isReversed ? 'reversed' : 'upright']}</p>
         </div>
       </div>
       <button id="redrawButton" class="draw-btn secondary">最初に戻る</button>
