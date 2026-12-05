@@ -64,6 +64,7 @@ header h2 {
   margin-bottom: 24px;
   border: none;
   box-shadow: none;
+  text-align: center;
 }
 
 .theme-section h2, .card-info h2 {
@@ -97,6 +98,13 @@ header h2 {
   border-color: #c98b9a;
   color: #4a2c32;
   transform: translateY(-2px);
+}
+
+.ab-guide {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: #8a5a64;
+  font-weight: bold;
 }
 
 .draw-btn {
@@ -235,14 +243,4 @@ footer {
   .card-image {
     max-width: 220px;
   }
-}
-
-.theme-section, .draw-section, .result-section {
-  background: transparent;
-  border-radius: 0;
-  padding: 24px;
-  margin-bottom: 24px;
-  border: none;
-  box-shadow: none;
-  text-align: center;
 }
