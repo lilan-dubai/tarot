@@ -6,7 +6,7 @@
 
 body {
   font-family: sans-serif;
-  background: #e4afe4;
+  background: #ff9bbd;
   color: #000000;
   min-height: 100vh;
   padding: 20px;
@@ -78,9 +78,9 @@ header h2 {
 
 .theme-btn {
   padding: 12px 24px;
-  background: #f2d9df;
-  border: 2px solid #d4a5b0;
-  color: #5c3a42;
+  background: #fff;
+  border: 2px solid #ffccdd;
+  color: #ff9bbd;
   border-radius: 30px;
   cursor: pointer;
   font-size: 1rem;
@@ -90,9 +90,9 @@ header h2 {
 
 .theme-btn:hover,
 .theme-btn.active {
-  background: #e8c4cc;
-  border-color: #c98b9a;
-  color: #4a2c32;
+  background: #ff9bbd;
+  border-color: #ffccdd;
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
@@ -108,7 +108,7 @@ header h2 {
   max-width: 300px;
   margin: 0 auto;
   padding: 16px 32px;
-  background: #c98b9a;
+  background: #ff9bbd;
   color: #fff;
   border: none;
   border-radius: 30px;
