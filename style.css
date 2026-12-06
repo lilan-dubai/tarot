@@ -29,14 +29,12 @@ header {
 header h1 {
   font-size: 2.5rem;
   margin-bottom: 10px;
-  color: #FFFFFF;
   text-shadow: none;
 }
 
 header p,
 header h2 {
   font-size: 1.1rem;
-  color: #a07882;
 }
 
 .mode-section {
@@ -47,7 +45,6 @@ header h2 {
 .mode-section h2 {
   text-align: center;
   margin-bottom: 16px;
-  color: #FFFFFF;
 }
 
 .mode-buttons {
@@ -70,7 +67,6 @@ header h2 {
 .theme-section h2, .card-info h2 {
   margin-bottom: 16px;
   text-align: center;
-  color: #8a5a64;
 }
 
 .theme-buttons {
@@ -103,7 +99,6 @@ header h2 {
 .ab-guide {
   margin-top: 16px;
   font-size: 0.95rem;
-  color: #8a5a64;
   font-weight: bold;
 }
 
