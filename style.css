@@ -78,9 +78,9 @@ header h2 {
 
 .theme-btn {
   padding: 12px 24px;
-  background: #fff;
-  border: 2px solid #ffccdd;
-  color: #ff9bbd;
+  background: #ffccdd;
+  border: 2px solid #000000;
+  color: #000000;
   border-radius: 30px;
   cursor: pointer;
   font-size: 1rem;
@@ -108,8 +108,8 @@ header h2 {
   max-width: 300px;
   margin: 0 auto;
   padding: 16px 32px;
-  background: #ff9bbd;
-  color: #fff;
+  background: #ffffff;
+  color: #000;
   border: none;
   border-radius: 30px;
   font-size: 1.2rem;
